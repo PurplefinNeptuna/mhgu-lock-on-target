@@ -84,7 +84,7 @@
   },
   "target": "MHGU Nintendo Switch 1.4.0; upstream Forge 1.5.1; Eden/Ryujinx/MHGURecomp.",
   "limitations": [
-    "r6 accepted on MHGURecomp; Eden, Ryujinx and Switch hardware not run for r6 (r2 ran on Eden)",
+    "r7 not run in game; r6 accepted on MHGURecomp (r2 ran on Eden); Ryujinx and Switch hardware not run",
     "Running both this mod and a lock-on or reticle cheat is redundant",
     "Only the local player's hunter gets the lock; multiplayer not run"
   ],
@@ -100,7 +100,7 @@
     "manual": [
       "mods/lock-on-target/EVIDENCE.json"
     ],
-    "static_summary": "r7: not built yet.",
+    "static_summary": "r7: 18 host tests, verify.py and packaging pass; not run in game.",
     "manual_summary": "r6 accepted on MHGURecomp with Modern Weapon Controls; see EVIDENCE.json."
   },
   "dependencies": [

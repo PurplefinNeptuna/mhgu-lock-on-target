@@ -2,12 +2,14 @@
 
 ## Current state
 
-r6 PUBLISHED (2026-11-24) as the GitHub release `r6`, release at `build/lock-on-target/releases/r6/`.
-Two Forge hooks do what clarkekoko's "Lock-on Target MHGU Recomp" and "No Target Reticle" cheats do
-for the local hunter: a tap of the target-camera button flips the lock, while it is on the game
+r7 DEVELOPMENT, candidate at `build/lock-on-target/candidates/r7/`, not run in game. At start it
+compares only the build ID and the 8 bytes of each hook site, so it loads beside plugins that hook
+nearby code (the MHGU SDK of the Frontier Style weapons). r6, the last accepted build, is archived
+at `backups/accepted/lock-on-target/r6-before-r7/`. Two Forge hooks do what clarkekoko's
+"Lock-on Target MHGU Recomp" and "No Target Reticle" cheats do for the local hunter: a tap of the target-camera button flips the lock, while it is on the game
 raises its single-tap target request every frame, and the reticle is never drawn. Unlike the
 cheat, the lock pauses while weapon R is held. Accepted on MHGURecomp with Modern Weapon Controls
-("now it works correctly, please promote"); Eden has no r6 run.
+("now it works correctly, please promote") in r6.
 
 The user's requirements: the lock follows the cheat ("i want auto lock target to be based on this
 cheat"), includes its reticle part, uses hooks and no code patches ("make a real forge mod with
@@ -29,7 +31,7 @@ Hooks, detours and install are in `docs/worked/`: [Lock-on Target: hooks](docs/w
 ## Open items
 
 - Not itemized in the accepted run: target cycling and multiplayer. Eden, Ryujinx and Switch
-  hardware have no r6 run.
+  hardware have no run.
 - The cheat aimed fine on Eden without a pause; the same logic pulled R aiming on MHGURecomp with
   Modern Weapon Controls. The cause was not found.
 - `0x18e50` runs twice on a frame where it is not 1 (the detour's check, then the original's). It

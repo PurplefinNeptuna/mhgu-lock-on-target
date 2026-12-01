@@ -13,9 +13,11 @@ patch that does not form a hook (see "Do not" in `DEVELOPMENT.md`).
 | Tap logic | `0x27e970(hunter)`, ARM | `push {r4-r7, r11, lr}`, `mov r4, r0` (relocatable) | Trampoline; run for every other hunter and for the game's other path |
 | Reticle check | `0x190d4(camera) -> 0/1`, ARM | `push {r4, r5, r11, lr}`, `ldr r5, [r0, #0x54]` | None (`forge_hook_create` with a null original) |
 
-Both replace behaviour, so neither accepts another plugin's hook on its entry; all six windows in
-`core/src/signatures.rs` stay exact (both entries, the hold thresholds, the window writes, the
-tail with its GOT literals, and the GNU build-ID note).
+Both skip the game's function on some path, so neither accepts another plugin's hook on its entry:
+their 8 bytes stay exact. At start the plugin compares only those 8 bytes of each entry and the GNU
+build-ID note. `scripts/verify.py` checks all six windows in `core/src/signatures.rs` against the
+pinned NSO (both entries, the hold thresholds, the window writes, the tail with its GOT literals,
+and the note); the plugin never compares the others, so a hook on nearby code cannot stop it.
 
 ## Tap logic detour
 
@@ -47,6 +49,6 @@ update `0x61e95c`'s compares with 1 at `0x61e9e0` and `0x61ea28`, which draw the
 
 ## Install
 
-`forge_onInit` looks up `sFestaUnit`, checks the six windows, then installs both hooks all or
+`forge_onInit` looks up `sFestaUnit`, checks the build ID and both sites, then installs both hooks all or
 nothing (`core::install`), with read-back of each branch and trampoline. On MHGURecomp both are
 function-entry hooks, the kind it applies.

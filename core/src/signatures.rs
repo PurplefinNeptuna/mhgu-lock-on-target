@@ -1,5 +1,6 @@
-//! Exact 64-byte windows of MHGU 1.4.0, checked against the running code before the hooks and
-//! against the pinned NSO by `scripts/verify.py`. The first `HOOK_COUNT` are the hook targets.
+//! Exact 64-byte windows of MHGU 1.4.0, checked against the pinned NSO by `scripts/verify.py`. The
+//! first `HOOK_COUNT` are the hook targets and the last is the build ID; at start the plugin compares
+//! only those targets' first 8 bytes and the whole build ID window.
 pub const SIGNATURES: [(u32, [u8; 64]); 6] = [
     // tap logic entry (hook 0): prologue, button and hold-time reads
     (

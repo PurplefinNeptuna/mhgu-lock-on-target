@@ -36,11 +36,12 @@ def verify():
     available=set().union(*(nso_exports(input_path(n)) for n in ['main','sdk','forge']))
     if imports-available:
         raise ValueError('Unresolved native imports: '+str(imports-available))
-    # Every window the plugin checks must match the pinned NSO, or install refuses in game.
+    # Every window must match the pinned NSO. In game the plugin compares only the hook sites' first
+    # 8 bytes and the build ID; the rest is checked here alone.
     image,_=main_image(input_path('main').read_bytes())
     source=(MOD/'core/src/signatures.rs').read_text()
     windows=[]
-    for offset,raw in re.findall(r'\(0x([0-9a-f]+), \[([^\]]+)\]\)',source):
+    for offset,raw in re.findall(r'\(\s*0x([0-9a-f]+),\s*\[([^\]]+)\],?\s*\)',source):
         expected=bytes(ast.literal_eval('['+raw+']'))
         offset=int(offset,16)
         if len(expected)!=64 or image[offset:offset+64]!=expected:

@@ -100,6 +100,8 @@ fn the_signature_table_starts_with_the_hook_targets() {
     assert_eq!(SIGNATURES[RETICLE_CHECK].0, RETICLE_CHECK_OFFSET);
     assert_eq!(SIGNATURES.len(), HOOK_COUNT + 4);
     assert!(CHAINS.iter().all(|&c| !c), "both hooks replace their function");
+    // The plugin compares the last window whole: the GNU note holding the build ID.
+    assert_eq!(SIGNATURES[SIGNATURES.len() - 1].0, 0x172e52c);
 }
 
 fn word(window: &[u8; 64], index: usize) -> u32 {
@@ -321,6 +323,17 @@ fn a_chaining_hook_accepts_only_a_foreign_forge_entry_hook() {
     let mut later = hooked;
     later[8] ^= 1;
     assert!(!check(later, true), "past the entry hook the bytes stay exact");
+}
+
+#[test]
+fn a_site_check_ignores_a_foreign_hook_right_after_the_site() {
+    // The MHGU SDK hooks the function after the tap logic's tail; only a site's 8 bytes are compared.
+    let site = &SIGNATURES[TAP_LOGIC].1;
+    let mut live = *site;
+    live[8..12].copy_from_slice(&LDR_PC.to_le_bytes());
+    live[12..16].copy_from_slice(&0x0320_1000u32.to_le_bytes());
+    assert!(window_matches(|i| live[i as usize], &site[..8], false));
+    assert!(!window_matches(|i| live[i as usize], &site[..], false));
 }
 
 #[test]
