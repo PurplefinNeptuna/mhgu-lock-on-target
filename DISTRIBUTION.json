@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "mod": "lock-on-target",
-  "status": "PUBLISHED",
+  "status": "DEVELOPMENT",
   "runtime_platform": "switch",
-  "reason": "r6 approved for distribution. r6 does what clarkekoko's \"Lock-on Target MHGU Recomp\" and \"No Target Reticle\" cheats do with two Forge hooks that replace their function: the tap logic 0x27e970 for the local hunter (a tap toggles the lock; while on, only the single-tap target request, bit 0, is raised every frame, never bit 24; unlike the cheat it pauses while weapon R is held) and the reticle check 0x190d4, which returns 0 so the reticle is never drawn.",
+  "reason": "Start-up checks only the build ID and the 8 bytes of each hook site, so it loads beside plugins that hook nearby code (MHGU SDK)",
   "publication": {
-    "published": true,
-    "url": "https://github.com/PurplefinNeptuna/mhgu-lock-on-target/releases/tag/r6",
-    "date": "2026-11-24"
+    "published": false,
+    "url": null,
+    "date": null
   },
-  "version": "r6",
+  "version": "r7",
   "package_name": "lock-on-target",
-  "archive": "lock-on-target-r6.zip",
-  "runtime_test": "r6 accepted on MHGURecomp (updater 0.19.2) with Modern Weapon Controls r15: \"now it works correctly, please promote\". MHGURecomp logged \"r6 loaded\" and \"holding the target lock\"; the installed NRO matches the candidate. Eden, Ryujinx and Switch hardware not run for r6.",
+  "archive": "lock-on-target-r7-candidate.zip",
+  "runtime_test": "r7 has not run. See EVIDENCE.json.",
   "runtime_active": true,
   "notices": [
     "mods/lock-on-target/DISTRIBUTION_NOTICES.md",
@@ -100,7 +100,7 @@
     "manual": [
       "mods/lock-on-target/EVIDENCE.json"
     ],
-    "static_summary": "r6: pinned toolchain build, 17 core host tests and verify (6 game windows, imports, exports, GE audit) passed.",
+    "static_summary": "r7: not built yet.",
     "manual_summary": "r6 accepted on MHGURecomp with Modern Weapon Controls; see EVIDENCE.json."
   },
   "dependencies": [
@@ -112,16 +112,15 @@
   ],
   "payloads": {
     "manifest.json": {
-      "source": "build/lock-on-target/candidates/r6/package/manifest.json",
-      "sha256": "eca78597284fe0d5ed3f45b06a254d3dca7af25a4e206e20cfcb6027bbfd35da"
+      "source": "build/lock-on-target/candidates/r7/package/manifest.json",
+      "sha256": ""
     },
     "romfs/nativeNX/plugins/lock_on_target.nro": {
-      "source": "build/lock-on-target/candidates/r6/package/romfs/nativeNX/plugins/lock_on_target.nro",
-      "sha256": "d6065c8bd6d3faff92ffda5129010a6e64b9d01dfd1f1d874f6a743bceca5e2a"
+      "source": "build/lock-on-target/candidates/r7/package/romfs/nativeNX/plugins/lock_on_target.nro",
+      "sha256": ""
     }
   },
-  "approval": {
-    "date": "2026-11-24",
-    "basis": "The user approved r6 on 2026-11-24: \"now it works correctly, please promote\", after running it on MHGURecomp (lock_on_target.nro d6065c8bd6d3faff92ffda5129010a6e64b9d01dfd1f1d874f6a743bceca5e2a, matching the installed copy). Not itemized: target cycling, multiplayer. Eden, Ryujinx and Switch hardware are unconfirmed for r6."
-  }
+  "candidate": "build/lock-on-target/candidates/r7/delivery",
+  "candidate_builder": "scripts/build.py",
+  "archives": {}
 }

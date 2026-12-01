@@ -1,18 +1,34 @@
-use std::collections::BTreeMap;
 use lock_on_target_core::install::*;
 use lock_on_target_core::signatures::SIGNATURES;
 use lock_on_target_core::*;
+use std::collections::BTreeMap;
 
 #[test]
 fn only_the_local_hunter_runs_the_cheats_version() {
     assert!(holds(0x1660_0060, 0x1660_0060));
-    assert!(!holds(0x1660_0060, 0x1770_0000), "another player's hunter runs the original");
-    assert!(!holds(0, 0), "no hunter outside a quest or before sFestaUnit fills its slot");
+    assert!(
+        !holds(0x1660_0060, 0x1770_0000),
+        "another player's hunter runs the original"
+    );
+    assert!(
+        !holds(0, 0),
+        "no hunter outside a quest or before sFestaUnit fills its slot"
+    );
 }
 
 #[test]
 fn a_hold_is_long_only_past_18_frames() {
-    for (hold, long) in [(18.0f32, false), (18.001, true), (1.0, false), (0.0, false), (-0.0, false), (-30.0, false), (300.0, true), (f32::INFINITY, true), (f32::NAN, false)] {
+    for (hold, long) in [
+        (18.0f32, false),
+        (18.001, true),
+        (1.0, false),
+        (0.0, false),
+        (-0.0, false),
+        (-30.0, false),
+        (300.0, true),
+        (f32::INFINITY, true),
+        (f32::NAN, false),
+    ] {
         assert_eq!(longer_than_18(hold.to_bits()), long, "{hold}");
     }
 }
@@ -27,11 +43,27 @@ fn bits(f: f32) -> u32 {
 fn a_tap_flips_the_lock_and_the_lock_starts_on() {
     let mut off = false;
     assert_eq!(step(0, 0, MASK, AIM, 0, &mut off), Step::Raise, "on with no press");
-    assert_eq!(step(0x200, 0x200, MASK, AIM, bits(0.0), &mut off), Step::Off, "a tap turns it off");
-    assert_eq!(step(0x200, 0, MASK, AIM, bits(5.0), &mut off), Step::Off, "still held, no new press");
+    assert_eq!(
+        step(0x200, 0x200, MASK, AIM, bits(0.0), &mut off),
+        Step::Off,
+        "a tap turns it off"
+    );
+    assert_eq!(
+        step(0x200, 0, MASK, AIM, bits(5.0), &mut off),
+        Step::Off,
+        "still held, no new press"
+    );
     assert_eq!(step(0, 0, MASK, AIM, 0, &mut off), Step::Off);
-    assert_eq!(step(0x200, 0x200, MASK, AIM, bits(0.0), &mut off), Step::Raise, "a second tap turns it on");
-    assert_eq!(step(0x400, 0x400, MASK, AIM, bits(0.0), &mut off), Step::Raise, "another button is not the target button");
+    assert_eq!(
+        step(0x200, 0x200, MASK, AIM, bits(0.0), &mut off),
+        Step::Raise,
+        "a second tap turns it on"
+    );
+    assert_eq!(
+        step(0x400, 0x400, MASK, AIM, bits(0.0), &mut off),
+        Step::Raise,
+        "another button is not the target button"
+    );
 }
 
 #[test]
@@ -50,7 +82,11 @@ fn holding_weapon_r_pauses_the_lock_until_release() {
     assert_eq!(step(0x40, 0x40, MASK, AIM, 0, &mut off), Step::Aiming);
     assert_eq!(step(0x40, 0, MASK, AIM, 0, &mut off), Step::Aiming, "still aiming");
     assert!(!off, "aiming does not turn the lock off");
-    assert_eq!(step(0, 0, MASK, AIM, 0, &mut off), Step::Raise, "released: the lock pulls again");
+    assert_eq!(
+        step(0, 0, MASK, AIM, 0, &mut off),
+        Step::Raise,
+        "released: the lock pulls again"
+    );
     // A tap of the target button while aiming still turns the lock off.
     assert_eq!(step(0x240, 0x200, MASK, AIM, 0, &mut off), Step::Off);
     // ZR is weapon R when the shoulders are swapped.
@@ -90,7 +126,9 @@ fn the_windows_hold_the_fields_and_calls_the_detour_reproduces() {
 #[test]
 fn only_calling_hooks_need_relocatable_words() {
     for (i, (offset, bytes)) in SIGNATURES[..HOOK_COUNT].iter().enumerate() {
-        let ok = bytes[..8].chunks(4).all(|w| relocatable(u32::from_le_bytes(w.try_into().unwrap())));
+        let ok = bytes[..8]
+            .chunks(4)
+            .all(|w| relocatable(u32::from_le_bytes(w.try_into().unwrap())));
         assert!(ok || !CALLS_ORIGINAL[i], "{offset:#x}");
     }
 }
@@ -107,7 +145,11 @@ fn a_replacing_hook_with_no_trampoline_skips_the_relocation_check_but_not_the_by
     let mut y = Fake::new();
     y.memory.insert(hs[0].target + 4, hs[0].expected[1]);
     hs[0].chains = true;
-    assert_eq!(install(&mut y, &hs), Err(InstallError::InvalidRecipe), "a replacing hook never chains");
+    assert_eq!(
+        install(&mut y, &hs),
+        Err(InstallError::InvalidRecipe),
+        "a replacing hook never chains"
+    );
 }
 
 #[test]
@@ -121,9 +163,21 @@ fn the_whitelist_refuses_writes_to_pc_and_pc_relative_loads() {
 #[test]
 fn the_trampoline_must_hold_the_displaced_words_and_jump_to_target_plus_8() {
     let original = [0xe92d48f0, 0xe1a04001];
-    assert!(trampoline_ok(&[original[0], original[1], LDR_PC, 0x1008], &original, 0x1000));
-    assert!(!trampoline_ok(&[original[0], original[1], LDR_PC, 0x1004], &original, 0x1000));
-    assert!(!trampoline_ok(&[original[1], original[0], LDR_PC, 0x1008], &original, 0x1000));
+    assert!(trampoline_ok(
+        &[original[0], original[1], LDR_PC, 0x1008],
+        &original,
+        0x1000
+    ));
+    assert!(!trampoline_ok(
+        &[original[0], original[1], LDR_PC, 0x1004],
+        &original,
+        0x1000
+    ));
+    assert!(!trampoline_ok(
+        &[original[1], original[0], LDR_PC, 0x1008],
+        &original,
+        0x1000
+    ));
 }
 
 #[test]
@@ -137,9 +191,27 @@ fn only_our_branch_or_the_original_may_be_restored() {
 
 // ---- install ----
 const RECIPES: [HookSpec; 3] = [
-    HookSpec { target: 0x1000, detour: 0x3000, expected: [0xe92d48f0, 0xe1a04001], chains: false, calls_original: true },
-    HookSpec { target: 0x1100, detour: 0x3100, expected: [0xe1a02000, 0xe3a00000], chains: false, calls_original: true },
-    HookSpec { target: 0x1200, detour: 0x3200, expected: [0xe92d4010, 0xe1a04000], chains: false, calls_original: true },
+    HookSpec {
+        target: 0x1000,
+        detour: 0x3000,
+        expected: [0xe92d48f0, 0xe1a04001],
+        chains: false,
+        calls_original: true,
+    },
+    HookSpec {
+        target: 0x1100,
+        detour: 0x3100,
+        expected: [0xe1a02000, 0xe3a00000],
+        chains: false,
+        calls_original: true,
+    },
+    HookSpec {
+        target: 0x1200,
+        detour: 0x3200,
+        expected: [0xe92d4010, 0xe1a04000],
+        chains: false,
+        calls_original: true,
+    },
 ];
 #[derive(Default)]
 struct Fake {
@@ -159,7 +231,9 @@ impl Fake {
         f
     }
     fn baseline(&self) -> bool {
-        RECIPES.iter().all(|h| self.memory[&h.target] == h.expected[0] && self.memory[&(h.target + 4)] == h.expected[1])
+        RECIPES
+            .iter()
+            .all(|h| self.memory[&h.target] == h.expected[0] && self.memory[&(h.target + 4)] == h.expected[1])
     }
 }
 impl Platform for Fake {

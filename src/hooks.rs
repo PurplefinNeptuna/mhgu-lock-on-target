@@ -1,12 +1,12 @@
-//! Forge hooks: a trampoline for the tap logic, none for the reticle check. `core::install` validates every recipe first and
-//! rolls back in reverse. Forge frees no trampoline, so an original stays callable even if a
+//! Forge hooks: a trampoline for the tap logic, none for the reticle check. `core::install` validates every
+//! recipe first and rolls back in reverse. Forge frees no trampoline, so an original stays callable even if a
 //! restore fails and a detour remains reachable; it only ever passes through then.
 use crate::platform;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, Ordering};
 use forge::patch::Patch;
-use forge::sys::hook::{Hook, forge_hook_create};
-use lock_on_target_core::install::{self, HookSpec, InstallError, LDR_PC, Platform};
+use forge::sys::hook::{forge_hook_create, Hook};
+use lock_on_target_core::install::{self, HookSpec, InstallError, Platform, LDR_PC};
 use lock_on_target_core::signatures::SIGNATURES;
 use lock_on_target_core::{CALLS_ORIGINAL, CHAINS, HOOK_COUNT};
 
@@ -48,7 +48,11 @@ impl Platform for ForgePlatform {
             // No trampoline: the detour replaces the function and never runs it.
             // SAFETY: target is a signature-checked ARM entry; Forge accepts a null original.
             let hook = unsafe {
-                forge_hook_create(spec.target as *const c_void, spec.detour as *const c_void, core::ptr::null_mut())
+                forge_hook_create(
+                    spec.target as *const c_void,
+                    spec.detour as *const c_void,
+                    core::ptr::null_mut(),
+                )
             };
             return hook.target as u32 == spec.target
                 && hook.detour as u32 == spec.detour
@@ -58,7 +62,13 @@ impl Platform for ForgePlatform {
         }
         let mut original = core::ptr::null();
         // SAFETY: target is a signature-checked ARM entry whose displaced words passed `relocatable`.
-        let hook = unsafe { forge_hook_create(spec.target as *const c_void, spec.detour as *const c_void, &mut original) };
+        let hook = unsafe {
+            forge_hook_create(
+                spec.target as *const c_void,
+                spec.detour as *const c_void,
+                &mut original,
+            )
+        };
         let continuation = original as u32;
         if continuation == 0 || continuation & 3 != 0 || !platform::executable(continuation, 16) {
             return false;
@@ -108,9 +118,17 @@ pub fn install(base: u32, detours: &[u32; HOOK_COUNT]) -> Result<(), &'static st
     let specs: [HookSpec; HOOK_COUNT] = core::array::from_fn(|i| {
         let target = base + SIGNATURES[i].0;
         let expected = [platform::word(target), platform::word(target + 4)];
-        HookSpec { target, detour: detours[i], expected, chains: CHAINS[i], calls_original: CALLS_ORIGINAL[i] }
+        HookSpec {
+            target,
+            detour: detours[i],
+            expected,
+            chains: CHAINS[i],
+            calls_original: CALLS_ORIGINAL[i],
+        }
     });
-    let mut forge_platform = ForgePlatform { snapshots: [const { None }; HOOK_COUNT] };
+    let mut forge_platform = ForgePlatform {
+        snapshots: [const { None }; HOOK_COUNT],
+    };
     // Forge calls onInit from sApp_run before the original runs, so no hunter update has started
     // yet. No hot install or removal is exposed.
     let result = install::install(&mut forge_platform, &specs);
