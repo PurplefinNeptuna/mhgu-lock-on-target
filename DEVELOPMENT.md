@@ -2,9 +2,9 @@
 
 ## Current state
 
-r7 DEVELOPMENT, candidate at `build/lock-on-target/candidates/r7/`, not run in game. At start it
+r7 DEVELOPMENT, candidate at `build/lock-on-target/candidates/r7/`, gameplay-accepted on MHGURecomp beside the MHGU SDK ("ok, all working"), so it is the last accepted build. At start it
 compares only the build ID and the 8 bytes of each hook site, so it loads beside plugins that hook
-nearby code (the MHGU SDK of the Frontier Style weapons). r6, the last accepted build, is archived
+nearby code (the MHGU SDK of the Frontier Style weapons). r6 is archived
 at `backups/accepted/lock-on-target/r6-before-r7/`. Two Forge hooks do what clarkekoko's
 "Lock-on Target MHGU Recomp" and "No Target Reticle" cheats do for the local hunter: a tap of the target-camera button flips the lock, while it is on the game
 raises its single-tap target request every frame, and the reticle is never drawn. Unlike the

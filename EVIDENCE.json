@@ -90,5 +90,16 @@
     "tester": "\"now it works correctly, please promote\"",
     "itemized": false,
     "not_reported": "Target cycling, multiplayer."
+  },
+  "recomp_r7_sdk_2026_12_02": {
+    "emulator": "MHGURecomp Linux",
+    "nro_sha256": "303b324e8aa8d7037b1c548ee085e12181b80a3ff17095050f8c1980a0f051fc",
+    "user_report": "ok, all working; after the earlier SDK run: all mods worked perfectly (the 4 that listed + damage number and kqm and please do better)",
+    "recomp_log": "/mnt/storage2/Programs/MHGURecomp/recomplog.txt",
+    "recomp_lines": [
+      "[forge] [INFO] [lock-on-target] r7 loaded"
+    ],
+    "note": "Launched beside 0-mhgu-sdk; the run ends \"[exit] code 0 (closed normally)\". The earlier SDK run's log was replaced by this one.",
+    "accepted": "Gameplay-accepted on MHGURecomp beside the MHGU SDK, unitemized."
   }
 }

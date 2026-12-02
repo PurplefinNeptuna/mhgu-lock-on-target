@@ -12,7 +12,7 @@
   "version": "r7",
   "package_name": "lock-on-target",
   "archive": "lock-on-target-r7-candidate.zip",
-  "runtime_test": "r7 has not run. See EVIDENCE.json.",
+  "runtime_test": "r7 is gameplay-accepted on MHGURecomp beside the MHGU SDK (\"ok, all working\"). See EVIDENCE.json.",
   "runtime_active": true,
   "notices": [
     "mods/lock-on-target/DISTRIBUTION_NOTICES.md",
@@ -84,7 +84,7 @@
   },
   "target": "MHGU Nintendo Switch 1.4.0; upstream Forge 1.5.1; Eden/Ryujinx/MHGURecomp.",
   "limitations": [
-    "r7 not run in game; r6 accepted on MHGURecomp (r2 ran on Eden); Ryujinx and Switch hardware not run",
+    "r7 is gameplay-accepted on MHGURecomp beside the MHGU SDK, unitemized; r6 accepted on MHGURecomp (r2 ran on Eden); Ryujinx and Switch hardware not run",
     "Running both this mod and a lock-on or reticle cheat is redundant",
     "Only the local player's hunter gets the lock; multiplayer not run"
   ],
@@ -100,7 +100,7 @@
     "manual": [
       "mods/lock-on-target/EVIDENCE.json"
     ],
-    "static_summary": "r7: 18 host tests, verify.py and packaging pass; not run in game.",
+    "static_summary": "r7: 18 host tests, verify.py and packaging pass; gameplay-accepted on MHGURecomp.",
     "manual_summary": "r6 accepted on MHGURecomp with Modern Weapon Controls; see EVIDENCE.json."
   },
   "dependencies": [
