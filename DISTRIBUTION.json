@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mod": "lock-on-target",
-  "status": "DEVELOPMENT",
+  "status": "READY_TO_DISTRIBUTE",
   "runtime_platform": "switch",
   "reason": "Start-up checks only the build ID and the 8 bytes of each hook site, so it loads beside plugins that hook nearby code (MHGU SDK)",
   "publication": {
@@ -11,7 +11,7 @@
   },
   "version": "r7",
   "package_name": "lock-on-target",
-  "archive": "lock-on-target-r7-candidate.zip",
+  "archive": "lock-on-target-r7.zip",
   "runtime_test": "r7 is gameplay-accepted on MHGURecomp beside the MHGU SDK (\"ok, all working\"). See EVIDENCE.json.",
   "runtime_active": true,
   "notices": [
@@ -113,14 +113,16 @@
   "payloads": {
     "manifest.json": {
       "source": "build/lock-on-target/candidates/r7/package/manifest.json",
-      "sha256": ""
+      "sha256": "a34ee97f2a013eb4344a549b1b91ef875416d9fb6728c8b71af7f79c2385ae5b"
     },
     "romfs/nativeNX/plugins/lock_on_target.nro": {
       "source": "build/lock-on-target/candidates/r7/package/romfs/nativeNX/plugins/lock_on_target.nro",
-      "sha256": ""
+      "sha256": "303b324e8aa8d7037b1c548ee085e12181b80a3ff17095050f8c1980a0f051fc"
     }
   },
-  "candidate": "build/lock-on-target/candidates/r7/delivery",
-  "candidate_builder": "scripts/build.py",
-  "archives": {}
+  "archives": {},
+  "approval": {
+    "date": "2026-12-02",
+    "basis": "r7 gameplay-accepted on MHGURecomp (2026-12-02), installed NRO hashes 303b324e lock-on-target/romfs/nativeNX/plugins/lock_on_target.nro; promoted on the user's request"
+  }
 }
