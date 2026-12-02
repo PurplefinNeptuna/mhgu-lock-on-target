@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "mod": "lock-on-target",
-  "status": "READY_TO_DISTRIBUTE",
+  "status": "PUBLISHED",
   "runtime_platform": "switch",
   "reason": "Start-up checks only the build ID and the 8 bytes of each hook site, so it loads beside plugins that hook nearby code (MHGU SDK)",
   "publication": {
-    "published": false,
-    "url": null,
-    "date": null
+    "published": true,
+    "url": "https://github.com/PurplefinNeptuna/mhgu-lock-on-target/releases/tag/r7",
+    "date": "2026-12-02"
   },
   "version": "r7",
   "package_name": "lock-on-target",

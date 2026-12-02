@@ -2,7 +2,7 @@
 
 ## Current state
 
-r7 is READY_TO_DISTRIBUTE (2026-12-02), unpublished, at `build/lock-on-target/releases/r7/`, gameplay-accepted on MHGURecomp beside the MHGU SDK ("ok, all working"), so it is the last accepted build. At start it
+r7 is PUBLISHED (2026-12-02) as the GitHub release `r7`, at `build/lock-on-target/releases/r7/`, gameplay-accepted on MHGURecomp beside the MHGU SDK ("ok, all working"), so it is the last accepted build. At start it
 compares only the build ID and the 8 bytes of each hook site, so it loads beside plugins that hook
 nearby code (the MHGU SDK of the Frontier Style weapons). r6 is archived
 at `backups/accepted/lock-on-target/r6-before-r7/`. Two Forge hooks do what clarkekoko's
