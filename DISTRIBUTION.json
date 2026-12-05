@@ -26,6 +26,8 @@
     "mods/lock-on-target/licenses/COMPILER_BUILTINS.txt"
   ],
   "gamebanana": {
+    "compact_html": true,
+    "collapsible": true,
     "ai_code": {
       "used": true,
       "software": [
