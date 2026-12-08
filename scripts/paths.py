@@ -15,7 +15,7 @@ for key in ('rust_bin','cargo_home','cargo_forge','devkitarm','inputs','python')
 VERSION='r7'
 BUILD_ROOT=ROOT/('build/lock-on-target/candidates/'+VERSION)
 WORK_ROOT=ROOT/('work/lock-on-target/candidates/'+VERSION)
-CARGO_TARGET=WORK_ROOT/'cargo-target'
+CARGO_TARGET=ROOT/'work/lock-on-target/cargo-target'
 FORGE=MOD/'vendor/forge-rs'
 DEPS=MOD/'vendor'
 PYTHON=Path(CONFIG.get('python',sys.executable))
