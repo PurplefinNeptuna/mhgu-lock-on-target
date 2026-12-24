@@ -14,7 +14,7 @@ patch that does not form a hook (see "Do not" in `DEVELOPMENT.md`).
 | Reticle check | `0x190d4(camera) -> 0/1`, ARM | `push {r4, r5, r11, lr}`, `ldr r5, [r0, #0x54]` | None (`forge_hook_create` with a null original) |
 
 Both skip the game's function on some path, so neither accepts another plugin's hook on its entry:
-their 8 bytes stay exact. At start the plugin compares only those 8 bytes of each entry and the GNU
+their 8 bytes stay exact. At start check the program, those 8 bytes of each entry and the GNU
 build-ID note. `scripts/verify.py` checks all six windows in `core/src/signatures.rs` against the
 pinned NSO (both entries, the hold thresholds, the window writes, the tail with its GOT literals,
 and the note); the plugin never compares the others, so a hook on nearby code cannot stop it.
@@ -23,7 +23,7 @@ and the note); the plugin never compares the others, so a hook on nearby code ca
 
 For the local hunter (`[sFestaUnit+0x58]`), the detour runs what the cheat leaves of the function:
 
-1. `camera = [[main+0x1838d90]]` (sFestaCamera). If `0x18e50(camera)` != 1, run the original
+1. `camera = [[main+0x1838d90]]` (sFestaCamera). If null or `0x18e50(camera)` != 1, run the original
    (its other path, which the cheat does not change) and set the lock on.
 2. `mask = 0x65f8ec()`. If held `+0x13f4` has the button and hold time `+0x1450` > 18.0: raise
    bit 6 (`0x285ea0`), store 0 in the window `+0x145c`, lock on.
