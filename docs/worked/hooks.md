@@ -37,18 +37,20 @@ For the local hunter (`[sFestaUnit+0x58]`), the detour runs what the cheat leave
 window field of every hunter; the plugin keeps one flag for the local hunter and resets it when the
 hunter changes. Other players' hunters run the original unchanged, so the window stays a float.
 
-Only bit 0 is raised while locked. The original's countdown path also raises bit 24 (unless
-session `+0x6f` == 1), which ruined aiming in r2 by the user's report; that bit 24 is the cause is
-inference.
+The replacement's follow path raises bit 0 alone. Native timer expiry without a press adds bit 24
+only when session byte +0x6f equals 1 (`0x27eb3c`, BNE skips the call).
+A press inside the window adds bit 24 only when that byte differs from 1 (`0x27eae0`, BEQ skips it).
+The aiming report does not establish which bit caused it.
 
 ## Reticle detour
 
-`0x190d4` returns the current camera's byte `+0xa7c` as 0 or 1. Its only callers are the reticle
-update `0x61e95c`'s compares with 1 at `0x61e9e0` and `0x61ea28`, which draw the reticle
-(`0x61ecc0`). The cheat compares with 2; the detour returns 0, which neither compare takes.
+At `0x190d4`, a missing or incompatible current camera returns zero.
+Otherwise the result is whether the current camera's byte +0xa7c is nonzero.
+The direct calls at `0x61e9dc` and `0x61ea24` precede compares with 1 at `0x61e9e0` and `0x61ea28`.
+The cheat compares with 2. The detour returns 0, so both paths skip the draw at `0x61ecc0`.
 
 ## Install
 
-`forge_onInit` looks up `sFestaUnit`, checks the build ID and both sites, then installs both hooks all or
-nothing (`core::install`), with read-back of each branch and trampoline. On MHGURecomp both are
-function-entry hooks, the kind it applies.
+`forge_onInit` resolves `sFestaUnit`. `src/hooks.rs` checks the program, build note and both entries.
+`core::install` installs both or attempts rollback. Read back both branches and only the tap trampoline.
+The reticle hook requests no trampoline. Both are function entries on MHGURecomp.

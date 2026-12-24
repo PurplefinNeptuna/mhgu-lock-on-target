@@ -42,7 +42,7 @@ Hooks, detours and install are in `docs/worked/`: [Lock-on Target: hooks](docs/w
 
 - Write code patches: MHGURecomp applies a Forge patch only when it forms a hook, logs
   "cannot apply to recompiled code: ignored", and the bytes still read back as written.
-- Run the tap window out every frame (a 0.001 store before the original): the countdown path also raises bit 24,
-  and the user found it ruined aiming.
+- Force the tap window to expire every frame. Expiry can also raise bit 24 when session byte +0x6f equals 1.
+  The cause of the aiming problem remains unproven.
 - Hold the tap window open (write 5.0 every frame): it never runs out, so no target request fires.
 - Replace the game's target choice or button mapping: the tester asked for the game's own.
